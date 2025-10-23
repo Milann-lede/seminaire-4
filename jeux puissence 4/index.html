@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puissance 4</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app__header">
+            <h1>Puissance 4</h1>
+            <p>Renseigne les joueurs et lance une partie.</p>
+        </header>
+
+        <section class="app__form">
+            <form id="player-form" autocomplete="off">
+                <fieldset>
+                    <legend>Informations des joueurs</legend>
+
+                    <div class="form-field">
+                        <label for="player-1-name">Nom du Joueur&nbsp;1</label>
+                        <input type="text" id="player-1-name" name="player1" placeholder="Ex. Alice" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="player-2-name">Nom du Joueur&nbsp;2</label>
+                        <input type="text" id="player-2-name" name="player2" placeholder="Ex. Bob" required>
+                    </div>
+                </fieldset>
+
+                <button type="submit">Commencer la partie</button>
+            </form>
+        </section>
+
+        <section class="app__game is-hidden" id="game-area">
+            <div class="game-toolbar">
+                <div class="scoreboard">
+                    <p><strong>Joueur 1&nbsp;:</strong> <span id="player-1-label">-</span> — Score&nbsp;: <span id="player-1-score">0</span></p>
+                    <p><strong>Joueur 2&nbsp;:</strong> <span id="player-2-label">-</span> — Score&nbsp;: <span id="player-2-score">0</span></p>
+                </div>
+                <div class="controls">
+                    <button type="button" id="restart-btn">Nouvelle partie</button>
+                    <button type="button" id="reset-btn">Réinitialiser scores</button>
+                </div>
+            </div>
+
+            <p class="game-status" id="status-message"></p>
+
+            <div class="board" id="board" aria-label="Plateau Puissance 4"></div>
+        </section>
+    </main>
+
+    <script src="JS/index.js" defer></script>
+    <script src="JS/game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Utilisateurs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Ajout de la barre de recherche en haut -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Rechercher un utilisateur...">
+    </div>
+
+    <!-- Liste des utilisateurs -->
+    <div class="list-user" id="listUser"></div>
+
+    <!-- Formulaire d'ajout -->
+    <div class="form-container">
+        <h2>Ajouter un nouvel utilisateur</h2>
+        <div id="form">
+            <div class="form-group">
+                <label for="firstname">Prénom</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Entrez le prénom">
+                <!-- Message d'erreur avec classe hide -->
+                <span class="error-message hide" id="firstname-error">Le prénom est requis</span>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Âge</label>
+                <input type="number" id="age" name="age" placeholder="Entrez l'âge">
+                <span class="error-message hide" id="error-age">L'âge doit être un nombre valide</span>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Rôle</label>
+                <select id="role" name="role">
+                    <option value="">-- Sélectionnez un rôle --</option>
+                    <option value="étudiant">Étudiant</option>
+                    <option value="formateur">Formateur</option>
+                    <option value="administrateur">Administrateur</option>
+                </select>
+                <span class="error-message hide" id="error-role">Le rôle est requis</span>
+            </div>
+
+            <button type="submit" id="addUser">Ajouter l'utilisateur</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="form-validation.js"></script>
+    <script src="recherche.js"></script>
+    <script src="DeletUser.js"></script>
+    <script src="page-portfolio.js"></script>
+</body>

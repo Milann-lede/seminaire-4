@@ -1,0 +1,366 @@
+/* ============================================
+   VARIABLES & DESIGN TOKENS
+   ============================================ */
+
+   :root {
+    /* Couleurs principales */
+    --primary: #3b82f6; /* Bleu moderne */
+    --primary-dark: #1e40af; /* Bleu foncé */
+    --primary-light: #dbeafe; /* Bleu clair */
+  
+    /* Accents par rôle */
+    --role-student: #10b981; /* Vert pour étudiant */
+    --role-teacher: #f59e0b; /* Orange pour formateur */
+    --role-admin: #ef4444; /* Rouge pour administrateur */
+  
+    /* Neutres */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --error: #dc2626; /* Rouge erreur */
+  
+    /* Espacement */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+  
+    /* Ombres */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  
+    /* Rayons */
+    --radius: 0.5rem;
+    --radius-lg: 1rem;
+  }
+  
+  /* ============================================
+     RESET & BASE
+     ============================================ */
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: var(--spacing-lg);
+  }
+  
+  /* ============================================
+     BARRE DE RECHERCHE
+     ============================================ */
+  
+  /* Ajout des styles pour la barre de recherche */
+  .search-container {
+    max-width: 1200px;
+    margin: 0 auto var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+  }
+  
+  .search-input {
+    width: 100%;
+    max-width: 500px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+  
+  .search-input::placeholder {
+    color: var(--text-secondary);
+  }
+  
+  /* ============================================
+     CONTENEUR PRINCIPAL
+     ============================================ */
+  
+  .list-user {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  /* ============================================
+     CARTES UTILISATEUR
+     ============================================ */
+  
+  .user {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary);
+    display: flex;
+    gap: var(--spacing-md);
+    width: calc(25% - 20px);
+    justify-content: space-between;
+  }
+  
+  /* Effet hover sur les cartes */
+  .user:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Prénom - Titre principal */
+  .user .firstname {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  
+  /* Âge - Information secondaire */
+  .user .age {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+  
+  .user .age::before {
+    content: "📅";
+    font-size: 1.1rem;
+  }
+  
+  /* Rôle - Badge coloré */
+  .user .role {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: fit-content;
+    text-transform: capitalize;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  
+  /* Role-specific styling using data attributes */
+  /* Étudiant - Green */
+  .user[data-role="étudiant"] {
+    border-left-color: var(--role-student);
+  }
+  
+  .user[data-role="étudiant"] .role {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--role-student);
+  }
+  
+  /* Formateur - Orange */
+  .user[data-role="formateur"] {
+    border-left-color: var(--role-teacher);
+  }
+  
+  .user[data-role="formateur"] .role {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--role-teacher);
+  }
+  
+  /* Administrateur - Red */
+  .user[data-role="administrateur"] {
+    border-left-color: var(--role-admin);
+  }
+  
+  .user[data-role="administrateur"] .role {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--role-admin);
+  }
+  
+  /* ============================================
+     FORMULAIRE
+     ============================================ */
+  
+  .form-container {
+    max-width: 500px;
+    margin: var(--spacing-xl) auto 0;
+    background-color: var(--bg-primary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .form-container h2 {
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+  
+  .form-group input::placeholder {
+    color: var(--text-secondary);
+  }
+  
+  /* Styles pour les champs en erreur */
+  .form-group input.error,
+  .form-group select.error {
+    border-color: var(--error);
+    background-color: rgba(220, 38, 38, 0.05);
+  }
+  
+  .form-group input.error:focus,
+  .form-group select.error:focus {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  }
+  
+  /* Styles pour les messages d'erreur */
+  .error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: none;
+  }
+  
+  .error-message:not(.hide) {
+    display: block;
+  }
+  
+  .hide {
+    display: none !important;
+  }
+  
+  /* ============================================
+     BOUTON
+     ============================================ */
+  
+  #addUser {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+  }
+  
+  #addUser:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  #addUser:active {
+    transform: translateY(0);
+  }
+
+  .delete-user{
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #F04020;
+    cursor: pointer;
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  
+  @media (max-width: 768px) {
+    body {
+      padding: var(--spacing-md);
+    }
+  
+    .list-user {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+  
+    .user {
+      padding: var(--spacing-md);
+    }
+  
+    .user .firstname {
+      font-size: 1.25rem;
+    }
+  
+    .search-input {
+      max-width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    body {
+      padding: var(--spacing-sm);
+    }
+  
+    .list-user {
+      gap: var(--spacing-sm);
+    }
+  
+    .user {
+      padding: var(--spacing-sm);
+    }
+  
+    .form-container {
+      padding: var(--spacing-md);
+    }
+  
+    #addUser {
+      width: 100%;
+    }
+  }
+  
+

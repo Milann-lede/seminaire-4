@@ -1,0 +1,228 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1b2735, #090a0f);
+    color: #f3f6fb;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem 4rem;
+}
+
+.app {
+    width: min(960px, 100%);
+    background: rgba(9, 10, 15, 0.75);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.app__header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.app__header p {
+    margin: 0.35rem 0 2rem;
+    color: #d0d8e6;
+}
+
+.app__form form {
+    display: grid;
+    gap: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 1.5rem;
+    border-radius: 14px;
+}
+
+fieldset {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 0;
+}
+
+legend {
+    padding: 0 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.form-field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input[type="text"] {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(243, 246, 251, 0.45);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #5d9cec;
+    background: rgba(93, 156, 236, 0.15);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0b1119;
+    background: linear-gradient(135deg, #ffcf71, #ff9f4a);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 18px rgba(255, 159, 74, 0.35);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+    transform: none;
+}
+
+.app__game {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.75rem;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.game-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scoreboard p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.controls button {
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+}
+
+.game-status {
+    min-height: 1.5rem;
+    font-weight: 600;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(48px, 80px));
+    grid-template-rows: repeat(6, minmax(48px, 80px));
+    gap: clamp(4px, 1vw, 12px);
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+    border-radius: 22px;
+    justify-content: center;
+}
+
+.cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(48px, 12vw, 80px);
+    height: clamp(48px, 12vw, 80px);
+    border-radius: 20px;
+    background: linear-gradient(155deg, #152238, #1a2947);
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    transition: transform 0.15s ease;
+}
+
+.cell:hover {
+    transform: translateY(-3px);
+}
+
+.cell button {
+    all: unset;
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+.cell button:focus-visible {
+    outline: 3px solid #ffd166;
+}
+
+.token {
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.45);
+    transition: background 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.token--player1 {
+    background: radial-gradient(circle at 30% 30%, #ffd166, #f39c12);
+}
+
+.token--player2 {
+    background: radial-gradient(circle at 30% 30%, #5dade2, #2874a6);
+}
+
+.token--win {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.85), inset 0 10px 18px rgba(0, 0, 0, 0.45);
+    transform: scale(1.06);
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .app {
+        padding: 2rem 1.5rem;
+    }
+
+    .game-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
